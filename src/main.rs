@@ -1,4 +1,5 @@
 mod bread_events;
+mod breadbug;
 mod layout;
 mod mirror;
 mod monitor;
@@ -36,6 +37,11 @@ enum AppEvent {
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    breadbug::enable(
+        bread_events::APP_ID,
+        breadbug::normal_options(env!("CARGO_PKG_VERSION")),
+        "BREADMON_TEST_PANIC_AFTER_TICKS",
+    );
     let mut monitors = monitor::load_monitors().await.unwrap_or_else(|e| {
         eprintln!("Warning: could not load monitors: {}", e);
         vec![]
@@ -128,8 +134,12 @@ async fn run(
     loop {
         state.tick_status();
         terminal.draw(|f| ui::render(f, &state))?;
+        breadbug::tick();
 
-        let event = rx.recv().await;
+        let event = match tokio::time::timeout(Duration::from_millis(500), rx.recv()).await {
+            Ok(event) => event,
+            Err(_) => continue,
+        };
 
         match event {
             None => break,

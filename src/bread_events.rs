@@ -21,7 +21,8 @@ pub fn applied_data(profile: Option<&str>) -> Value {
 /// Fire-and-forget and non-fatal by design: breadd being absent or not
 /// installed must never affect breadmon's own apply path.
 pub fn emit_applied(profile: Option<&str>) {
-    BreadClient::connect(APP_ID).emit("bread.mon.applied", applied_data(profile));
+    BreadClient::connect_without_bug_reporting(APP_ID)
+        .emit("bread.mon.applied", applied_data(profile));
 }
 
 #[cfg(test)]
