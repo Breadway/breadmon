@@ -8,6 +8,8 @@ name: check
 # maintenance PR can use a newly merged shared change before a release tag.
 # This deprecated project has no release jobs.
 on:
+  pull_request:
+    branches: ['main']
   push:
     branches: ['feature/**', 'fix/**']
 
