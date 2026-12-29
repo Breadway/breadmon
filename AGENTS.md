@@ -6,8 +6,8 @@ branch. Do not cut new releases; bakery metadata and release workflows have
 been removed.
 
 ## Remotes
-- `origin`: Forgejo (`git.breadway.dev`, SSH), authoritative.
-- `github`: GitHub mirror. Push `origin` only; the mirror syncs automatically.
+- `origin`: GitHub (`https://github.com/Breadway/breadmon.git`), authoritative. Push and open PRs here.
+- `forgejo`: `git.breadway.dev`, a copy that is made from GitHub on a timer. Do not push or merge there.
 
 ## CI
 - `check.yml`: clippy + test, triggers on push to `feature/**`/`fix/**`.
